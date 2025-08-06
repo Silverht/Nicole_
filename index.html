@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Feliz Cumpleaños, Nicole</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: radial-gradient(circle, #2c003e, #000);
+        color: white;
+        font-family: 'Arial', sans-serif;
+        text-align: center;
+        overflow: hidden;
+    }
+    img {
+        max-width: 250px;
+        border-radius: 15px;
+        margin-top: 20px;
+        box-shadow: 0 0 20px #fff;
+    }
+    h1, h2, p {
+        margin: 10px auto;
+        width: 80%;
+    }
+
+    /* Efecto brillante y cambio de color */
+    .shine {
+        animation: shine 2s infinite linear, colorchange 3s infinite alternate;
+    }
+    @keyframes shine {
+        0% { text-shadow: 0 0 5px #fff, 0 0 10px #ff00de, 0 0 20px #ff00de; }
+        50% { text-shadow: 0 0 10px #0ff, 0 0 20px #0ff, 0 0 30px #0ff; }
+        100% { text-shadow: 0 0 5px #fff, 0 0 10px #ff00de, 0 0 20px #ff00de; }
+    }
+    @keyframes colorchange {
+        0% { color: #ff00de; }
+        50% { color: #00ffff; }
+        100% { color: #ffea00; }
+    }
+
+    /* Corazones flotantes */
+    .floating {
+        position: absolute;
+        animation: floatUp linear forwards, sway ease-in-out infinite alternate, heartGlow 1.5s infinite alternate;
+        z-index: 1;
+    }
+    @keyframes floatUp {
+        0% { transform: translateY(0) scale(1); opacity: 1; }
+        100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+    }
+    @keyframes sway {
+        0% { transform: translateX(0) rotate(0deg); }
+        50% { transform: translateX(20px) rotate(10deg); }
+        100% { transform: translateX(-20px) rotate(-10deg); }
+    }
+    @keyframes heartGlow {
+        0% { filter: drop-shadow(0 0 5px red); }
+        100% { filter: drop-shadow(0 0 20px pink); }
+    }
+
+    /* Corazón grande */
+    .big-heart {
+        font-size: 80px;
+        animation: beat 1s infinite;
+        margin-top: 20px;
+    }
+    @keyframes beat {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+    }
+
+    /* Pantalla de inicio con botón play */
+    #start-screen {
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(0,0,0,0.8);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        color: white;
+    }
+    #play-btn {
+        font-size: 50px;
+        background: none;
+        border: 2px solid white;
+        color: white;
+        border-radius: 50%;
+        width: 100px;
+        height: 100px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    #play-btn:hover {
+        background: white;
+        color: black;
+    }
+</style>
+</head>
+<body>
+
+<!-- Música -->
+<audio id="bg-music" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio HTML5.
+</audio>
+
+<!-- Pantalla de inicio -->
+<div id="start-screen">
+    <h2>🎉 Presiona para comenzar 🎉</h2>
+    <button id="play-btn">▶</button>
+</div>
+
+<!-- Contenido -->
+<div class="container" style="display:none;">
+    <img src="foto.jpg" alt="Nicole">
+    <h1 id="titulo" class="shine"></h1>
+    <p id="mensaje" class="shine"></p>
+    <h2 id="te-quiero" class="shine"></h2>
+    <div class="big-heart">❤️🫶🫂</div>
+</div>
+
+<script>
+const tituloTexto = "🎉 Feliz Cumpleaños, Nicole 💖✨";
+const mensajeTexto = "Hoy es un día especial porque nació una personita que, sin esperarlo, se volvió importante para mí... Aunque nos conocimos por TikTok, tu vibra traspasó la pantalla. Feliz cumpleaños, amiga hermosa 🥳✨ Que la vida te devuelva en sonrisas todo lo bonito que tú das. ¡Sigue brillando como siempre! 💖";
+const teQuieroTexto = "💖 Te quiero muchísimo 💖";
+
+function escribirTexto(texto, elementoId, velocidad, callback) {
+    let index = 0;
+    const intervalo = setInterval(() => {
+        document.getElementById(elementoId).innerHTML += texto.charAt(index);
+        index++;
+        if (index === texto.length) {
+            clearInterval(intervalo);
+            if (callback) callback();
+        }
+    }, velocidad);
+}
+
+const figuras = ["💖", "💘", "💝", "💓", "🎉", "✨", "💗", "💞", "💟", "💕"];
+function createFloating() {
+    const elem = document.createElement("div");
+    elem.classList.add("floating");
+    elem.style.left = Math.random() * 100 + "vw";
+    elem.style.fontSize = (20 + Math.random() * 40) + "px";
+    elem.innerText = figuras[Math.floor(Math.random() * figuras.length)];
+    elem.style.animationDuration = (4 + Math.random() * 3) + "s, " +
+                                    (2 + Math.random() * 2) + "s, 1.5s";
+    document.body.appendChild(elem);
+    setTimeout(() => elem.remove(), 7000);
+}
+
+document.getElementById("play-btn").addEventListener("click", () => {
+    document.getElementById("start-screen").style.display = "none";
+    document.querySelector(".container").style.display = "block";
+    
+    const music = document.getElementById("bg-music");
+    music.play();
+
+    escribirTexto(tituloTexto, "titulo", 40, () => {
+        escribirTexto(mensajeTexto, "mensaje", 30, () => {
+            escribirTexto(teQuieroTexto, "te-quiero", 40);
+        });
+    });
+
+    setInterval(createFloating, 120);
+});
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
